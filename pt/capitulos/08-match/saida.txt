@@ -1,0 +1,46 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running `target/debug/amaral`
+Some("DE"): no lugar
+Some(""): veio vazio
+None: no lugar
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/debug/amaral`
+Some("DE"): no lugar
+Some(""): veio vazio
+None: AUSENTE
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+error[E0004]: non-exhaustive patterns: `None` not covered
+  --> src/main.rs:8:11
+   |
+ 8 |     match valor {
+   |           ^^^^^ pattern `None` not covered
+   |
+note: `Option<&str>` defined here
+  --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:598:0
+  ::: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/option.rs:602:4
+   |
+   = note: not covered
+   = note: the matched value is of type `Option<&str>`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+10 ~         Some(_) => Situacao::NoLugar,
+11 ~         None => todo!(),
+   |
+
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `amaral` (bin "amaral") due to 1 previous error
+[saída 101]
+$ cargo run -q
+Some("DE")   no lugar
+Some("")     veio vazio
+None         AUSENTE
+Some("DEU")  tamanho errado
+o primeiro vai para DE
+[saída 0]

@@ -1,0 +1,69 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+error[E0382]: borrow of moved value: `linha`
+ --> src/main.rs:9:16
+  |
+6 |     let linha =
+  |         ----- move occurs because `linha` has type `String`, which does not implement the `Copy` trait
+7 |         String::from("ATLU004582109011110000019200DE");
+8 |     mostra(linha);
+  |            ----- value moved here
+9 |     println!("{linha}");
+  |                ^^^^^ value borrowed here after move
+  |
+note: consider changing this parameter type in function `mostra` to borrow instead if owning the value isn't necessary
+ --> src/main.rs:1:18
+  |
+1 | fn mostra(linha: String) {
+  |    ------        ^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value if the performance cost is acceptable
+  |
+8 |     mostra(linha.clone());
+  |                 ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `amaral` (bin "amaral") due to 1 previous error
+[saída 101]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/amaral`
+a linha tem 30 bytes
+ATLU004582109011110000019200DE
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/debug/amaral`
+30 30
+ATLU004582109011110000019200DE
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+error[E0382]: borrow of moved value: `linha`
+ --> src/main.rs:5:16
+  |
+2 |     let linha =
+  |         ----- move occurs because `linha` has type `String`, which does not implement the `Copy` trait
+3 |         String::from("ATLU004582109011110000019200DE");
+4 |     let outra = linha;
+  |                 ----- value moved here
+5 |     println!("{linha} {outra}");
+  |                ^^^^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+4 |     let outra = linha.clone();
+  |                      ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `amaral` (bin "amaral") due to 1 previous error
+[saída 101]
+$ cargo run -q
+imprimindo linha 1
+liberada: linha 1
+fim do main, b = linha 2
+liberada: linha 2
+[saída 0]

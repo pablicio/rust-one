@@ -1,0 +1,78 @@
+$ head -n 1 ../despacho/le_edi.py
+# NAO MEXER
+[saída 0]
+$ cat dados/semana31.txt
+ATLU004582109011110000019200DE
+ATLU004583809011110000018000BE
+ATLU0045845 09011110000019200DE
+ATLU004585209011110000019200
+[saída 0]
+$ cargo test
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running unittests src/main.rs (target/debug/deps/amaral-74acf963632cd320)
+
+running 4 tests
+test conferencia::tests::papel_e_arquivo_dizem_o_mesmo ... ok
+test layout::tests::campo_ausente ... ok
+test layout::tests::campo_deslocado ... ok
+test layout::tests::campo_no_lugar ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[saída 0]
+$ cargo build --release
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `release` profile [optimized] target(s) in 0.22s
+[saída 0]
+$ ./target/release/amaral dados/semana31.txt
+linha 1  aceita
+  conteiner  ATLU0045821
+  ncm        09011110
+  peso_kg    000019200
+  destino    DE
+linha 2  aceita
+  conteiner  ATLU0045838
+  ncm        09011110
+  peso_kg    000018000
+  destino    BE
+linha 3  RECUSADA  31 bytes, layout de 30
+linha 4  RECUSADA  campo ausente: destino
+aceitas: 2, recusadas: 2
+[saída 0]
+$ cat papel.txt
+DU-E  Despacho Amaral
+CONTEINER..... ATLU0045821
+NCM........... 09011110
+PESO_KG....... 000019200
+DESTINO....... DE
+DU-E  Despacho Amaral
+CONTEINER..... ATLU0045838
+NCM........... 09011110
+PESO_KG....... 000018000
+DESTINO....... BE
+[saída 0]
+$ ./target/release/amaral
+linha 1  aceita
+  conteiner  ATLU0045821
+  ncm        09011110
+  peso_kg    000019200
+  destino    DE
+linha 2  RECUSADA  campo ausente: destino
+linha 3  RECUSADA  31 bytes, layout de 30
+aceitas: 1, recusadas: 2
+[saída 0]
+$ ./target/release/amaral dados/nao-existe.txt
+Error: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+[saída 1]
+$ cargo clippy
+    Checking amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+[saída 0]
+$ ./target/release/amaral dados/semana31.txt > /dev/null
+$ echo $?
+1
+$ head -n 1 dados/semana31.txt > dados/boa.txt
+$ ./target/release/amaral dados/boa.txt > /dev/null
+$ echo $?
+0

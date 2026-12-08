@@ -1,0 +1,51 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running `target/debug/amaral`
+destino: []
+destino: []
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running `target/debug/amaral`
+Some("DE")
+Some("")
+None
+[NoLugar, Vazio, Ausente]
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+error[E0308]: mismatched types
+ --> src/main.rs:2:33
+  |
+2 |     let destino: Option<&str> = "DE";
+  |                  ------------   ^^^^ expected `Option<&str>`, found `&str`
+  |                  |
+  |                  expected due to this
+  |
+  = note:   expected enum `Option<&str>`
+          found reference `&'static str`
+help: try wrapping the expression in `Some`
+  |
+2 |     let destino: Option<&str> = Some("DE");
+  |                                 +++++    +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `amaral` (bin "amaral") due to 1 previous error
+[saída 101]
+$ cargo run -q
+&str          16
+Option<&str>  16
+usize         8
+Option<usize> 16
+Situacao      1
+[saída 0]
+$ cargo run -q
+true true
+DE
+
+thread 'main' (1956) panicked at src/main.rs:6:27:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[saída 101]

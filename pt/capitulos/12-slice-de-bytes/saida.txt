@@ -1,0 +1,31 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running `target/debug/amaral`
+ncm         8
+peso_kg     9
+somam 17
+ncm:   09011110, 8 bytes
+resto: 09011110000019200DE, 19 bytes
+[48, 57, 48, 49, 49, 49, 49, 48]
+None
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/debug/amaral`
+
+thread 'main' (3032) panicked at src/main.rs:3:25:
+end byte index 31 is out of bounds for string of length 30
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[saída 101]
+$ cargo run -q
+10 bytes
+9 caracteres
+[99, 111, 110, 116, 195, 170, 105, 110, 101, 114]
+None
+
+thread 'main' (3078) panicked at src/main.rs:7:28:
+end byte index 5 is not a char boundary; it is inside 'ê' (bytes 4..6 of string)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[saída 101]

@@ -1,0 +1,24 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running `target/debug/amaral`
+a linha tem 28 bytes
+conteiner  ATLU0045821
+ncm        09011110
+peso_kg    000019200
+destino    
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/amaral`
+a linha tem 28 bytes
+conteiner  ATLU0045821
+ncm        09011110
+peso_kg    000019200
+destino    AUSENTE
+[saída 0]
+$ cargo run -q
+19 bytes: faltam ["peso_kg", "destino"]
+11 bytes: faltam ["ncm", "peso_kg", "destino"]
+[saída 0]

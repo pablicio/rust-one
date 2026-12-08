@@ -1,0 +1,48 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `target/debug/amaral`
+CONTEINER..... ATLU0045821
+NCM........... 09011110
+PESO_KG....... 00019200D
+DESTINO....... DE
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running `target/debug/amaral`
+linha 1  aceita
+  conteiner  ATLU0045821
+  ncm        09011110
+  peso_kg    000019200
+  destino    DE
+linha 2  RECUSADA  campo ausente: destino
+linha 3  RECUSADA  31 bytes, layout de 30
+[saída 0]
+$ cat papel.txt
+DU-E  Despacho Amaral
+CONTEINER..... ATLU0045821
+NCM........... 09011110
+PESO_KG....... 000019200
+DESTINO....... DE
+[saída 0]
+$ cargo test
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running unittests src/main.rs (target/debug/deps/amaral-74acf963632cd320)
+
+running 4 tests
+test conferencia::tests::papel_e_arquivo_dizem_o_mesmo ... ok
+test layout::tests::campo_ausente ... ok
+test layout::tests::campo_deslocado ... ok
+test layout::tests::campo_no_lugar ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[saída 0]
+$ cargo run -q
+Ok("19.200 kg")
+Ok("850 kg")
+Err(ParseIntError { kind: InvalidDigit })
+0901.11.10
+[saída 0]

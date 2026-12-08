@@ -1,0 +1,64 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running `target/debug/amaral`
+conteiner  Some("ATLU0045821")
+ncm        Some("09011110")
+peso_kg    Some("000019200D")
+destino    None
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running `target/debug/amaral`
+linha 1  aceita
+  conteiner  ATLU0045821
+  ncm        09011110
+  peso_kg    000019200
+  destino    DE
+linha 2  RECUSADA  campo ausente: destino
+linha 3  RECUSADA  31 bytes, layout de 30
+[saída 0]
+$ cargo test
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src/main.rs (target/debug/deps/amaral-74acf963632cd320)
+
+running 3 tests
+test layout::tests::campo_ausente ... ok
+test layout::tests::campo_deslocado ... ok
+test layout::tests::campo_no_lugar ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+error[E0603]: function `layout` is private
+  --> src/main.rs:10:26
+   |
+10 |     let layout = layout::layout();
+   |                          ^^^^^^ private function
+   |
+note: the function `layout` is defined here
+  --> src/layout.rs:16:1
+   |
+16 | fn layout() -> Vec<Campo> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `amaral` (bin "amaral") due to 1 previous error
+[saída 101]
+$ cargo doc
+ Documenting amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.90s
+   Generated /home/davi/amaral/target/doc/amaral/index.html
+[saída 0]
+$ ls target/doc/amaral
+all.html
+conferencia
+fn.main.html
+index.html
+layout
+sidebar-items.js
+[saída 0]

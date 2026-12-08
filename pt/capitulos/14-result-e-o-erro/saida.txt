@@ -1,0 +1,25 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running `target/debug/amaral`
+aceita   ["ATLU0045821", "09011110", "000019200", "DE"]
+
+thread 'main' (3370) panicked at src/main.rs:26:9:
+linha deslocada
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[saída 101]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running `target/debug/amaral`
+aceita   ["ATLU0045821", "09011110", "000019200", "DE"]
+RECUSADA campo ausente: destino
+RECUSADA 31 bytes, layout de 30
+aceita   ["ATLU0045838", "09011110", "000018000", "BE"]
+[saída 0]
+$ cargo run -q
+campo ausente: destino
+Ausente { campo: "destino" }
+31 bytes, layout de 30
+Deslocada { esperado: 30, lido: 31 }
+[saída 0]

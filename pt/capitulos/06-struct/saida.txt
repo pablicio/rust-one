@@ -1,0 +1,49 @@
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `target/debug/amaral`
+conteiner: 11 bytes
+ncm: 11 bytes
+sobrou: 8
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/amaral`
+ncm: 8 bytes
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running `target/debug/amaral`
+conteiner   0 a 11
+ncm        11 a 19
+peso_kg    19 a 28
+destino    28 a 30
+[saída 0]
+$ cargo run
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+error[E0063]: missing field `tamanho` in initializer of `Campo`
+ --> src/main.rs:7:15
+  |
+7 |     let ncm = Campo {
+  |               ^^^^^ missing `tamanho`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `amaral` (bin "amaral") due to 1 previous error
+[saída 101]
+$ cargo run -q
+Campo { nome: "ncm", tamanho: 8 }
+[
+    Campo {
+        nome: "conteiner",
+        tamanho: 11,
+    },
+    Campo {
+        nome: "ncm",
+        tamanho: 8,
+    },
+]
+ncm: 8 bytes
+32 bytes
+[saída 0]

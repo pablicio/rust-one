@@ -1,0 +1,116 @@
+$ cargo build
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+[saída 0]
+$ cat Cargo.toml
+[package]
+name = "amaral"
+version = "0.1.0"
+
+[dependencies]
+[saída 0]
+$ cargo build
+warning: Cargo.toml: `package.edition` is unspecified, defaulting to `2015` while the latest is `2024`
+warning: `amaral` (manifest) generated 1 warning
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+[saída 0]
+$ cargo run
+warning: Cargo.toml: `package.edition` is unspecified, defaulting to `2015` while the latest is `2024`
+warning: `amaral` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/amaral`
+linha 1  aceita
+  conteiner  ATLU0045821
+  ncm        09011110
+  peso_kg    000019200
+  destino    DE
+linha 2  RECUSADA  campo ausente: destino
+linha 3  RECUSADA  31 bytes, layout de 30
+[saída 0]
+$ rustc --edition 2015 edicao.rs
+error: let chains are only allowed in Rust 2024 or later
+ --> edicao.rs:3:8
+  |
+3 |     if let Some(p) = peso
+  |        ^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+[saída 1]
+$ rustc --edition 2021 edicao.rs
+error: let chains are only allowed in Rust 2024 or later
+ --> edicao.rs:3:8
+  |
+3 |     if let Some(p) = peso
+  |        ^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+[saída 1]
+$ rustc --edition 2024 edicao.rs
+[saída 0]
+$ ./edicao
+peso zerado
+[saída 0]
+$ cat Cargo.toml
+[package]
+name = "amaral"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+[saída 0]
+$ cargo build
+   Compiling amaral v0.1.0 (/home/davi/amaral)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+[saída 0]
+$ cargo build
+error: failed to parse manifest at `/home/davi/amaral/Cargo.toml`
+
+Caused by:
+  failed to parse the `edition` key
+
+Caused by:
+  this version of Cargo is older than the `2027` edition, and only supports `2015`, `2018`, `2021`, and `2024` editions.
+[saída 101]
+$ cargo run -q
+lote de sexta
+[saída 0]
+$ cargo build -q
+error: expected identifier, found reserved keyword `gen`
+ --> src/main.rs:2:9
+  |
+2 |     let gen = "lote de sexta";
+  |         ^^^ expected identifier, found reserved keyword
+  |
+help: escape `gen` to use it as an identifier
+  |
+2 |     let r#gen = "lote de sexta";
+  |         ++
+
+error[E0425]: cannot find value `r#gen` in this scope
+ --> src/main.rs:3:16
+  |
+3 |     println!("{gen}");
+  |                ^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `migra` (bin "migra") due to 2 previous errors
+[saída 101]
+$ cargo fix --edition --allow-no-vcs
+   Migrating Cargo.toml from 2021 edition to 2024
+    Checking migra v0.1.0 (/tmp/migra)
+   Migrating src/main.rs from 2021 edition to 2024
+       Fixed src/main.rs (1 fix)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+[saída 0]
+$ cat src/main.rs
+fn main() {
+    let r#gen = "lote de sexta";
+    println!("{gen}");
+}
+[saída 0]
+$ cargo run -q
+lote de sexta
+[saída 0]
